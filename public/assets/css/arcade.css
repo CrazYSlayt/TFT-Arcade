@@ -1596,6 +1596,8 @@ button.bg-cell:hover { transform: translateY(-2px); border-color: rgba(255, 220,
 .nt-preview li { display: grid; place-items: center; width: 54px; height: 62px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font: 400 1.6rem/1 var(--f-display); color: #fff; background: var(--k); animation: bob 3s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
 
 /* ───────── Quiz: Higher or Lower (zwei Karten, die rechte verdeckt; Pfeiltasten) ───────── */
+.hl-q { max-width: 860px; margin: 4px auto 0; text-align: center; font: 400 clamp(1.3rem, 2.1vw, 1.85rem)/1.25 var(--f-display); color: #fff1d6; text-wrap: balance; }
+.hl-q b { font-weight: 400; color: var(--gold); white-space: nowrap; }
 .hl-duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 2vw, 26px); max-width: 860px; width: 100%; margin: 0 auto; }
 .hl-duel.is-new .hl-card { animation: qz-pop .35s cubic-bezier(.3, 1.5, .5, 1); }
 .hl-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 14px 14px; border-radius: 16px; background: rgba(8, 3, 16, .55); border: 2px solid rgba(255, 220, 160, .35); text-align: center; transition: border-color .2s, box-shadow .2s; }
@@ -1724,6 +1726,7 @@ button.bg-cell:hover { transform: translateY(-2px); border-color: rgba(255, 220,
   .nt.is-all .nt-slot { width: 34px; } .nt.is-all .nt-slot .cm-hex { width: 32px; height: 37px; }
   .hl-duel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hl-vs { display: none; }
+  .hl-q { font-size: 1.15rem; }
   .hl-card { padding: 10px 8px; }
   .hl-art { height: 90px; } .hl-pic { height: 90px; }
   .hl-coin { width: 64px; height: 64px; font-size: 2rem; }

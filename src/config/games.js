@@ -298,7 +298,7 @@ module.exports = [
     art: 'hex',
     record: { label: 'High score', type: 'punkte', lowerIsBetter: false, max: 1800 },
     aside: 'bestenliste',
-    modes: [{ id: 'training', label: 'Training', icon: 'dumbbell', ranked: false }, { id: 'ranked', label: 'Ranked', icon: 'trophy' }],
+    modes: [{ id: 'ranked', label: 'Ranked', icon: 'trophy' }, { id: 'training', label: 'Training', icon: 'dumbbell', ranked: false }],
     scripts: ['/assets/js/spiele/daten/champions.js', '/assets/js/spiele/trait-puzzle.js'],
     rules: {
       ziel: 'Solve six trait puzzles: activate the target traits with exactly the units given.',

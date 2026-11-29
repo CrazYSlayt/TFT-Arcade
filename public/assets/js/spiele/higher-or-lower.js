@@ -27,18 +27,20 @@
   const coinPic = k => `<span class="hl-coin cost-${k}">${k}</span>`;
   const levelPic = (l, k) => `<span class="hl-level"><b>${l}</b><small>Level</small></span>${k ? coinPic(k) : ''}`;
 
+  // ask(a, b): die Frage in einem Satz (b = verdeckte Karte), up/down: Beschriftung der Knöpfe
+  const B = s => `<b>${esc(s)}</b>`;
   const CATS = [
-    { id: 'trait', q: 'Which trait has more champions?', w: 3,
+    { id: 'trait', up: 'More', down: 'Fewer', w: 3, ask: (a, b) => `Does ${B(b.title)} have more or fewer champions than ${B(a.title)}?`,
       cards: () => traitPool.map(t => ({ title: t.name, value: t.n, unit: t.n === 1 ? 'champion' : 'champions', pic: traitPic(t), key: t.name })) },
-    { id: 'cost', q: 'Who costs more gold?', w: 2,
+    { id: 'cost', up: 'More', down: 'Less', w: 2, ask: (a, b) => `Does ${B(b.title)} cost more or less gold than ${B(a.title)}?`,
       cards: () => champs.map(c => ({ title: c.name, value: c.cost, unit: 'gold', pic: champPic(c), key: c.name })) },
-    { id: 'range', q: 'Who has the longer attack range?', w: 2,
+    { id: 'range', up: 'Longer', down: 'Shorter', w: 2, ask: (a, b) => `Does ${B(b.title)} have a longer or shorter attack range than ${B(a.title)}?`,
       cards: () => champs.filter(c => c.range).map(c => ({ title: c.name, value: c.range, unit: c.range === 1 ? 'hex' : 'hexes', pic: champPic(c), key: c.name })) },
-    { id: 'odds', q: 'Which shop slot chance is higher?', w: 3,
+    { id: 'odds', up: 'Higher', down: 'Lower', w: 3, ask: (a, b) => `Is the shop chance for a ${B(b.title)} higher or lower than for a ${B(a.title)}?`,
       cards: () => shop.odds.slice(2, 10).flatMap((row, i) => row.map((p, k) => ({ title: `${ord(k + 1)} on level ${i + 3}`, value: p, unit: '%', pic: levelPic(i + 3, k + 1), key: `odds-${i}-${k}` })).filter(x => x.value > 0)) },
-    { id: 'xp', q: 'Which level-up needs more XP?', w: 1,
+    { id: 'xp', up: 'More', down: 'Less', w: 1, ask: (a, b) => `Does ${B(b.title)} need more or less XP than ${B(a.title)}?`,
       cards: () => shop.xp.map((x, i) => ({ title: `Level ${i + 1} → ${i + 2}`, value: x, unit: 'XP', pic: levelPic(i + 1), key: `xp-${i}` })).filter((c, i) => i >= 2) },
-    { id: 'bag', q: 'Which champion has more copies in the pool?', w: 1,
+    { id: 'bag', up: 'More', down: 'Fewer', w: 1, ask: (a, b) => `Are there more or fewer copies of ${B(b.title.toLowerCase())} in the pool than of ${B(a.title.toLowerCase())}?`,
       cards: () => shop.bag.map((b, k) => ({ title: `Each ${ord(k + 1)}`, value: b, unit: 'copies', pic: coinPic(k + 1), key: `bag-${k}` })) },
   ].map(c => ({ ...c, list: c.cards() })).filter(c => c.list.length >= 3);
 
@@ -95,12 +97,12 @@
         <div class="hud-side"></div>
       </div>
       <div class="hud-bar" aria-hidden="true"><span data-hl-bar></span></div>
-      <p class="qz-label" data-hl-q></p>
+      <p class="hl-q" data-hl-q aria-live="polite"></p>
       <div class="hl-duel" data-hl-duel></div>
       <p class="game-msg" data-hl-msg aria-live="polite"></p>
       <div class="hl-btns" role="group" aria-label="Answers">
-        <button class="hl-btn is-up" type="button" data-hl-up aria-keyshortcuts="ArrowUp">▲ Higher</button>
-        <button class="hl-btn is-down" type="button" data-hl-down aria-keyshortcuts="ArrowDown">▼ Lower</button>
+        <button class="hl-btn is-up" type="button" data-hl-up aria-keyshortcuts="ArrowUp"></button>
+        <button class="hl-btn is-down" type="button" data-hl-down aria-keyshortcuts="ArrowDown"></button>
       </div>
     </div>`;
     const q = s => stage.querySelector(s);
@@ -115,11 +117,13 @@
     if (!cur) return finish(true);
     lastCat = cur.cat.id;
     locked = false;
-    ui.q.textContent = cur.cat.q;
+    ui.q.innerHTML = cur.cat.ask(cur.a, cur.b);
+    ui.up.textContent = `▲ ${cur.cat.up}`;
+    ui.down.textContent = `▼ ${cur.cat.down}`;
     ui.duel.innerHTML = `${card(cur.a)}<span class="hl-vs">vs</span>${card(cur.b, true)}`;
     ui.duel.className = 'hl-duel is-new';
     ui.msg.className = 'game-msg';
-    ui.msg.innerHTML = `Is <b>${esc(cur.b.title)}</b> higher or lower than ${cur.a.value}${cur.a.unit === '%' ? '%' : ''}?`;
+    ui.msg.innerHTML = '&nbsp;';
     [ui.up, ui.down].forEach(b => { b.disabled = false; b.classList.remove('is-right', 'is-wrong'); });
     ui.bar.style.transform = 'scaleX(1)';
     ui.bar.parentElement.classList.remove('is-hurry');
@@ -178,7 +182,7 @@
       lost = { a: cur.a, b: cur.b };
       ui.bar.style.transform = 'scaleX(0)';
       ui.msg.className = 'game-msg is-bad';
-      ui.msg.textContent = `${up === null ? 'Time’s up' : 'Wrong'} – ${cur.b.title} is ${cur.b.value} ${cur.b.unit}, ${higher ? 'higher' : 'lower'} than ${cur.a.value}.`;
+      ui.msg.textContent = `${up === null ? 'Time’s up' : 'Wrong'} – ${cur.b.title}: ${cur.b.value} ${cur.b.unit} vs ${cur.a.title}: ${cur.a.value} ${cur.a.unit}.`;
       A.sound('lose');
       timer = setTimeout(() => finish(false), END_MS);
     }

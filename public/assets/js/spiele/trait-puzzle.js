@@ -84,7 +84,7 @@
       <p class="game-kicker">${t ? 'Training · no clock · unranked' : `Ranked · ${PUZZLES.length} puzzles · ${LIMIT_MS / 1000} s each`}</p>
       <h2 class="game-title">Trait Puzzle</h2>
       <div class="tp-preview" aria-hidden="true"><b>4</b><span>+</span><b>3</b><span>=</span><b class="is-q">5</b></div>
-      <p class="game-text">Activate the target traits with exactly the number of units given. There’s never room to spare, so you need champions who count for two traits at once. The cards don’t show traits – the targets count along as you place units.</p>
+      <p class="game-text">Activate the target traits with exactly the number of units given. There’s never room to spare, so you need champions who count for two traits at once. The cards don’t show traits – the targets count along as you place units.${t ? ' <b>Training doesn’t count for the leaderboard – switch to Ranked for a high score.</b>' : ''}</p>
       <button class="btn btn-gold btn-lg" type="button" data-game-start>Let’s go</button>
     </div>`;
     stage.querySelector('[data-game-start]').addEventListener('click', start);
