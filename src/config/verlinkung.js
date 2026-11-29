@@ -24,6 +24,9 @@ const result = {
   'shop-odds-quiz': ['/en/cheatsheet/tft-shop-odds', 'Want every level at a glance?', 'Open the shop odds cheat sheet'],
   'shop-memory': ['/en/tier-list', 'Know what to look for in your shop?', 'See the best comps right now'],
   'comp-memory': ['/en/tier-list', 'Remember the boards that win.', 'See the TFT tier list'],
+  'name-them-all': ['/en/library', 'Forgot a few champions?', 'Browse every champion on TFTClimb'],
+  'trait-puzzle': ['/en/tft-team-builder', 'Ready to plan a full board?', 'Build it in the Team Builder'],
+  'higher-or-lower': ['/en/cheatsheet/tft-shop-odds', 'Shop odds ended your streak?', 'Open the shop odds cheat sheet'],
   'tft-bingo': ['/en/tier-list', 'Know the comps you’ll see in the lobby?', 'See the TFT tier list'],
 };
 

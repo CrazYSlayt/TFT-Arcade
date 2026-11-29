@@ -1560,6 +1560,91 @@ button.bg-cell:hover { transform: translateY(-2px); border-color: rgba(255, 220,
 .ga-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(8, 3, 16, .4); box-shadow: inset 0 0 0 1px rgba(255, 201, 74, .3); }
 .ga-ctl span { font-weight: 700; }
 
+/* ───────── Challenge: Name Them All (Plätze in Kostenfarbe, Namen tippen; All Champions: eine Reihe je Kosten) ───────── */
+.nt { gap: 12px; }
+.nt-head { min-height: 64px; display: grid; place-items: center; }
+.nt-trait { display: flex; align-items: center; gap: 14px; text-align: left; }
+.nt-trait .qz-trait { width: 60px; height: 69px; }
+.nt-trait .sm-sub { margin: 2px 0 0; font-size: 1rem; color: var(--muted); }
+.nt-clock { min-width: 84px; justify-content: center; }
+.nt-slots { padding: 14px; border-radius: 16px; background: rgba(8, 3, 16, .45); box-shadow: inset 0 0 0 1.5px rgba(255, 214, 120, .2); }
+.nt-slots ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.nt-slot { width: 80px; }
+.nt-slot .cm-hex { width: 70px; height: 81px; }
+.nt-slot .cm-hex-in { display: grid; place-items: center; }
+.nt-slot .cm-hex-in i { font: 400 1.8rem/1 var(--f-display); font-style: normal; color: color-mix(in srgb, var(--k) 70%, #fff); opacity: .7; }
+.nt-slot.is-hit .cm-hex { animation: nt-pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+.nt-slot.is-missed .cm-hex { --k: #ff5a6a; }
+.nt-slot.is-missed img { filter: grayscale(.7) brightness(.6); }
+.nt-slot.is-missed .cm-name { color: #ff9aa4; }
+@keyframes nt-pop { from { transform: scale(.6); } }
+.nt-slots.is-deal .nt-slot { animation: sm-deal .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+.nt.is-all .nt-slots { display: grid; gap: 8px; padding: 10px 12px; }
+.nt-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 10px; }
+.nt-row ol { justify-content: flex-start; gap: 4px; }
+.nt-cost { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 400 1.3rem/1 var(--f-display); color: #1a0b00; background: radial-gradient(circle at 35% 30%, #fff, var(--k) 62%); }
+.nt-cost small { display: none; }
+.nt.is-all .nt-slot { width: 46px; }
+.nt.is-all .nt-slot .cm-hex { width: 42px; height: 48px; padding: 2px; }
+.nt.is-all .nt-slot .cm-hex-in i { font-size: 1rem; }
+.nt.is-all .nt-slot .cm-name { display: none; }
+.nt-type { display: flex; gap: 10px; max-width: 560px; width: 100%; margin: 0 auto; }
+.nt-type.is-shake { animation: shake .35s; }
+.nt-input { flex: 1; min-width: 0; }
+.nt-giveup { flex: none; }
+.nt-preview { display: flex; gap: 10px; margin: 6px 0; padding: 0; list-style: none; }
+.nt-preview li { display: grid; place-items: center; width: 54px; height: 62px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font: 400 1.6rem/1 var(--f-display); color: #fff; background: var(--k); animation: bob 3s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+
+/* ───────── Quiz: Higher or Lower (zwei Karten, die rechte verdeckt; Pfeiltasten) ───────── */
+.hl-duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 2vw, 26px); max-width: 860px; width: 100%; margin: 0 auto; }
+.hl-duel.is-new .hl-card { animation: qz-pop .35s cubic-bezier(.3, 1.5, .5, 1); }
+.hl-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 14px 14px; border-radius: 16px; background: rgba(8, 3, 16, .55); border: 2px solid rgba(255, 220, 160, .35); text-align: center; transition: border-color .2s, box-shadow .2s; }
+.hl-card.is-hidden { border-style: dashed; border-color: var(--gold); }
+.hl-card.is-open { border-style: solid; }
+.hl-card.is-ok { border-color: #3ddc84; box-shadow: 0 0 24px -4px #3ddc84; }
+.hl-card.is-bad { border-color: #ff5a6a; box-shadow: 0 0 24px -4px #ff5a6a; }
+.hl-art { display: flex; align-items: center; justify-content: center; gap: 12px; height: 150px; width: 100%; }
+.hl-pic { display: block; width: min(300px, 100%); height: 150px; object-fit: cover; object-position: center 30%; border-radius: 12px; border: 3px solid var(--k); box-shadow: 0 0 18px -4px var(--k); }
+.hl-coin { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; font: 400 3rem/1 var(--f-display); color: #1a0b00; background: radial-gradient(circle at 35% 30%, #fff, var(--k) 62%); box-shadow: 0 5px 0 rgba(0, 0, 0, .45); }
+.hl-level { display: grid; place-items: center; width: 92px; height: 106px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(180deg, #ffe17c, #b9771c); color: #2a1248; }
+.hl-level b { font: 400 2.6rem/1 var(--f-display); margin-top: 12px; }
+.hl-level small { margin-top: -14px; font: 700 .72rem/1 var(--f-cond); letter-spacing: .12em; text-transform: uppercase; }
+.hl-title { margin: 0; font: 400 clamp(1.2rem, 1.8vw, 1.6rem)/1.15 var(--f-display); color: #fff1d6; }
+.hl-value { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.hl-value b { font: 400 2.6rem/1 var(--f-display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.hl-value span { font-weight: 700; color: var(--muted); }
+.hl-card.is-hidden:not(.is-open) .hl-value b { animation: qz-glow 1.4s ease-in-out infinite; border-radius: 10px; padding: 0 12px; }
+.hl-vs { font: 400 2rem/1 var(--f-display); color: var(--gold); text-shadow: 0 3px 0 #7a2f00; }
+.hl-btns { display: flex; justify-content: center; gap: 14px; }
+.hl-btn { min-width: 200px; padding: 16px 28px; border-radius: 14px; cursor: pointer; font: 400 1.5rem/1 var(--f-display); color: #fff; background: rgba(8, 3, 16, .55); border: 2px solid rgba(255, 220, 160, .4); transition: transform .15s, border-color .15s, background .2s, opacity .2s; }
+.hl-btn.is-up:hover:not(:disabled) { border-color: #3ddc84; background: rgba(61, 220, 132, .12); transform: translateY(-3px); }
+.hl-btn.is-down:hover:not(:disabled) { border-color: #ff8a5c; background: rgba(255, 138, 92, .12); transform: translateY(3px); }
+.hl-btn:disabled { cursor: default; opacity: .45; }
+.hl-btn.is-right { opacity: 1; border-color: #3ddc84; background: rgba(61, 220, 132, .2); }
+.hl-btn.is-wrong { opacity: 1; border-color: #ff5a6a; background: rgba(255, 90, 106, .18); animation: shake .35s; }
+.hl-preview { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.hl-preview span { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 14px; border: 3px dashed var(--gold); font: 400 2.8rem/1 var(--f-display); color: var(--gold); animation: qz-glow 1.4s ease-in-out infinite; }
+.hl-preview i { font-style: normal; font-size: 2rem; color: #3ddc84; animation: bob 2s ease-in-out infinite; }
+.hl-preview i + i { color: #ff8a5c; animation-delay: .3s; }
+
+/* ───────── Challenge: Trait Puzzle (Ziele links mit Zähler, Board aus Sechsecken, Auswahl darunter) ───────── */
+.tp-goal { text-align: center; }
+.tp-goal .sm-sub { color: var(--muted); }
+.tp-board { min-height: 170px; }
+.tp-targets { display: grid; align-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tp-target { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; background: rgba(255, 255, 255, .06); transition: background .2s, box-shadow .2s; }
+.tp-target .qz-trait { width: 36px; height: 41px; }
+.tp-tname { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
+.tp-target b { font: 400 1.3rem/1 var(--f-display); color: #fff; font-variant-numeric: tabular-nums; }
+.tp-target b i { margin-left: 3px; font-style: normal; font-size: .9rem; color: var(--muted); }
+.tp-target.is-done { background: rgba(61, 220, 132, .16); box-shadow: inset 0 0 0 1.5px #3ddc84; }
+.tp-target.is-done b { color: #7af0a8; }
+.tp .cm-hexes.is-solved .cm-hex { --k: #3ddc84; }
+.tp .cm-hexes.is-solution .cm-hex { --k: #ffc94a; }
+.tp-preview { display: flex; align-items: center; gap: 10px; margin: 6px 0; font: 400 2rem/1 var(--f-display); color: var(--gold); }
+.tp-preview b { display: grid; place-items: center; width: 62px; height: 71px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font-weight: 400; color: #fff; background: radial-gradient(circle at 50% 30%, #7a52c0, #2a1248 72%); animation: bob 3s ease-in-out infinite; }
+.tp-preview b.is-q { background: linear-gradient(180deg, #ffe17c, #b9771c); color: #2a1248; animation-delay: .4s; }
+
 /* ───────── Responsive ───────── */
 @media (max-width: 1180px) {
   .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1633,6 +1718,19 @@ button.bg-cell:hover { transform: translateY(-2px); border-color: rgba(255, 220,
   .cm-hexes li { width: 66px; } .cm-hexes .cm-hex { width: 62px; height: 71px; padding: 3px; } .cm-name { font-size: .7rem; }
   .cm-options { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .cm-opt .cm-hex { width: 50px; height: 58px; } .cm-opt .cm-name { font-size: .64rem; }
+  .nt-slot { width: 62px; } .nt-slot .cm-hex { width: 56px; height: 65px; padding: 3px; }
+  .nt-row { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; }
+  .nt-cost { width: 28px; height: 28px; font-size: .95rem; }
+  .nt.is-all .nt-slot { width: 34px; } .nt.is-all .nt-slot .cm-hex { width: 32px; height: 37px; }
+  .hl-duel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hl-vs { display: none; }
+  .hl-card { padding: 10px 8px; }
+  .hl-art { height: 90px; } .hl-pic { height: 90px; }
+  .hl-coin { width: 64px; height: 64px; font-size: 2rem; }
+  .hl-level { width: 64px; height: 74px; } .hl-level b { font-size: 1.8rem; margin-top: 8px; } .hl-level small { margin-top: -10px; font-size: .6rem; }
+  .hl-value b { font-size: 1.9rem; }
+  .hl-btn { flex: 1; min-width: 0; padding: 14px 10px; font-size: 1.2rem; }
+  .tp-targets { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .cr-main { grid-template-columns: 1fr; }
   .cr-pic { min-height: 0; aspect-ratio: 2 / 1; }
   .cr-pic:not(.is-blur):not(.is-solved) { display: none; }   /* Platzhalter erst zeigen, wenn das Bild Hinweis oder Auflösung ist */

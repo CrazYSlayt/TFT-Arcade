@@ -51,6 +51,12 @@ const VISUAL = {
   'tft-bingo': () => { const on = [0, 4, 6, 8, 12, 16, 18, 20, 24, 2, 13];   // Diagonalen markiert = Bingo
     return `<div class="bingo">${[...Array(25)].map((_, i) => `<i class="${i === 12 ? 'free' : on.includes(i) ? 'on' : ''}">${i === 12 ? '★' : ''}</i>`).join('')}</div>`; },
   '100-gold-challenge': () => `<div class="stack"><span class="coin big" style="--k:#ffbf3a;--s:210px">100</span><div class="coins">${[1, 2, 3, 4, 5].map(n => coin(n, 70)).join('')}</div></div>`,
+  'name-them-all': () => { const t = champs.traits.find(x => x.champs.length >= 7 && x.icon) || champs.traits[0]; const list = t.champs.map(champ).sort((a, b) => a.cost - b.cost).slice(0, 8);
+    return `<div class="hexes">${list.map((c, i) => i % 3 === 1 ? `<span class="hex" style="--k:${costColor[c.cost - 1]};--s:120px"><span class="qhex">?</span></span>` : hex(file(c.img), costColor[c.cost - 1], 120)).join('')}</div>`; },
+  'trait-puzzle': () => { const t = TRAITS.slice(0, 2);
+    return `<div class="stack"><div class="recipe"><span class="thex"><span><img src="${file(t[0].icon)}"></span></span><b>+</b><span class="thex"><span><img src="${file(t[1].icon)}"></span></span></div><div class="coins">${[3, 4, 2, 5, 3].map(n => coin(n, 70)).join('')}</div></div>`; },
+  'higher-or-lower': () => { const [a, b] = [champs.champions.find(c => c.cost === 2), champs.champions.find(c => c.cost === 5)];
+    return `<div class="hol"><div class="pic" style="--k:${costColor[1]}"><img src="${file(a.img)}"></div><div class="arrows"><i>▲</i><i>▼</i></div><div class="pic q" style="--k:#ffc94a"><span>?</span></div></div>`; },
   'shop-odds-quiz': () => `<div class="stack"><div class="bars">${[[18, 1], [32, 2], [56, 3], [78, 4], [42, 5]].map(([h, k]) => `<i style="height:${h * 3}px;--k:${costColor[k - 1]}"></i>`).join('')}</div><div class="coins">${[1, 2, 3, 4, 5].map(n => coin(n)).join('')}</div></div>`,
 };
 
@@ -67,6 +73,9 @@ const GAMES = [
   { id: 'find-the-imposter', slug: 'tft-find-the-imposter', a: 'TFT Find the', b: 'Imposter', sub: 'Three belong. One doesn’t.', line: 'Spot the odd one out' },
   { id: 'splash-art-zoom', slug: 'tft-splash-art-quiz', a: 'TFT Splash Art', b: 'Quiz', sub: 'Who’s behind the zoom?', line: 'One crop. Name the champion.' },
   { id: 'shop-odds-quiz', slug: 'tft-shop-odds-quiz', a: 'TFT Shop Odds', b: 'Quiz', sub: 'Do you know the odds?', line: 'Level, cost, percent' },
+  { id: 'name-them-all', slug: 'tft-name-them-all', a: 'TFT Name', b: 'Them All', sub: 'One trait. Every champion.', line: 'Type them all from memory' },
+  { id: 'trait-puzzle', slug: 'tft-trait-puzzle', a: 'TFT Trait', b: 'Puzzle', sub: 'No room to spare', line: 'Activate the traits with the fewest units' },
+  { id: 'higher-or-lower', slug: 'tft-higher-or-lower', a: 'TFT Higher', b: 'or Lower', sub: 'How long is your streak?', line: 'Traits, costs, odds and XP' },
   { id: 'tft-bingo', slug: 'tft-bingo', a: 'TFT', b: 'Bingo', sub: 'A full row? Bingo!', line: 'For streams and your own games' },
 ];
 
@@ -124,6 +133,12 @@ h1 span { display: block; color: #ffc94a; }
 .bingo i { display: grid; place-items: center; height: 70px; border-radius: 12px; border: 3px solid rgba(255, 220, 160, .35); background: #12061f; font: 400 44px/1 'Lilita One'; font-style: normal; color: #ffc94a; }
 .bingo i.on { border-color: #ffc94a; background: radial-gradient(circle, #ffc94a 0 34%, #4a2a0c 36%); box-shadow: 0 0 16px -2px #ffc94a; }
 .bingo i.free { border-color: #ffc94a; background: #4a2a0c; }
+.qhex { display: grid !important; place-items: center; font: 400 64px/1 'Lilita One'; color: #ffc94a; background: repeating-linear-gradient(45deg, #2c1252 0 10px, #241044 10px 20px); }
+.hol { display: flex; align-items: center; gap: 16px; transform: translateY(-30px); }
+.hol .pic { width: 190px; aspect-ratio: 3 / 4; }
+.hol .pic.q { display: grid; place-items: center; border-style: dashed; background: rgba(40, 18, 70, .85); font: 400 120px/1 'Lilita One'; color: #ffc94a; }
+.arrows { display: flex; flex-direction: column; gap: 18px; font: 400 54px/1 'Lilita One'; }
+.arrows i { font-style: normal; color: #3fcf6e; } .arrows i + i { color: #ff8a5c; }
 .bars { display: flex; align-items: flex-end; gap: 22px; height: 250px; }
 .bars i { width: 68px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--k), color-mix(in srgb, var(--k) 45%, #160a28)); box-shadow: 0 0 22px -4px var(--k); }
 `;

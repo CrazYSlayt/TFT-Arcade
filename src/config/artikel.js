@@ -182,6 +182,51 @@ module.exports = ctx => {
         FREE,
       ],
     },
+    'name-them-all': {
+      title: 'TFT Name Them All: Every Champion from Memory',
+      alt: 'TFT Name Them All: type every champion of a trait from memory',
+      intro: `<p>Name Them All is a TFT memory challenge without answers to pick from: type every champion of a trait, or all ${C.champions.length} champions of ${set}, before the clock runs out. Each slot only shows its cost color, and the champions you miss are revealed at the end of every round.</p>`,
+      sections: [
+        ['How does TFT Name Them All work?', `<p>You type names and every correct one lights up its slot – no Enter, no list. In Traits mode you get five of the ${C.traits.filter(t => t.champs.length >= 4).length} traits with at least four champions, from small to big, with 8 seconds plus 4 per champion. In All Champions mode you have 6 minutes for the whole set, sorted by cost.</p>
+          <p>Each name is worth 100 points. Find them all and you get 100 bonus points plus 5 for every second left. Spelling is forgiving: capitals, accents and spaces don’t matter, and short forms like TF, MF or Mundo count.</p>`],
+        ['Can you name every TFT champion of the set?', `<p>Most players get stuck on the champions they never play. The red slots at the end show exactly who you forgot – look them up in the ${climb('name-them-all', '/en/library', 'TFT champion library on TFTClimb')}, then test traits the other way round in ${play('find-the-imposter', 'Find the Imposter')} or the ${play('trait-quiz', 'Trait Quiz')}.</p>`],
+      ],
+      faq: [
+        ['Do I have to press Enter?', 'No. A name counts as soon as it’s spelled out. Enter only tells you why a name doesn’t count.'],
+        ['Are unlockable champions included?', 'Yes. Every champion of the set counts, including the ones you unlock during a game.'],
+        FREE,
+      ],
+    },
+    'trait-puzzle': {
+      title: 'TFT Trait Puzzle: Activate Traits with the Fewest Units',
+      alt: 'TFT Trait Puzzle: activate the target traits with exactly the units given',
+      intro: `<p>Trait Puzzle gives you target traits and a fixed number of units – for example 4 Slayer and 3 Rock with exactly 5 units. The count is always the smallest possible, so you have to find the champions of ${set} who count for two traits at once.</p>`,
+      sections: [
+        ['How does the TFT Trait Puzzle work?', `<p>Click champions onto the board until every target is active; the puzzle is solved the moment the board is full and all targets light up. The selection holds every champion of the target traits plus three who don’t belong, and the cards don’t show traits, so you need to know who has what. The targets on the left count along as you place units.</p>
+          <p>Six puzzles per round: the first three have two target traits, the last three have three. In Ranked you get 60 seconds each, and a solved puzzle scores 100 points plus 3 for every second left.</p>`],
+        ['Why overlapping traits win TFT games', `<p>Champions who share two of your traits let you hit higher breakpoints with fewer slots, and that’s what makes strong boards on level 7 and 8. Plan a full board in the ${climb('trait-puzzle', '/en/tft-team-builder', 'TFT Team Builder on TFTClimb')}, or check the breakpoints in the ${play('trait-quiz', 'Trait Quiz')}.</p>`],
+      ],
+      faq: [
+        ['Is there only one solution?', 'Often there are several, and any board that activates every target with the given units counts.'],
+        ['Can every puzzle be solved?', 'Yes. Each puzzle is checked when it’s created: it can be solved, and not with fewer units.'],
+        FREE,
+      ],
+    },
+    'higher-or-lower': {
+      title: 'TFT Higher or Lower: The Streak Game for TFT Numbers',
+      alt: 'TFT Higher or Lower: guess whether the hidden number is higher or lower',
+      intro: `<p>Higher or Lower puts two cards side by side: one shows its number, the other is hidden, and you guess which way it goes. The numbers come from ${set} – champions per trait, costs, attack range, shop odds, XP and pool copies – and one mistake ends your streak.</p>`,
+      sections: [
+        ['What does TFT Higher or Lower ask?', `<p>Six kinds of numbers: how many champions a trait has, what a champion costs, its attack range, the shop odds for a cost on a level, the XP for a level-up and the copies of each champion in the pool. On level 8, for example, a shop slot is a 4-cost ${S.odds[7][3]}% of the time, and the pool holds ${S.bag[2]} copies of every 3-cost.</p>
+          <p>The two numbers are never equal. The first five rounds have clear gaps, from round 15 they can be off by just one. You get 7 seconds per question, 0.15 less every round, down to 3.5.</p>`],
+        ['How long a streak can you build?', `<p>Each right answer is worth 100 points plus up to 50 for speed, and 50 in a row wins the game. Shop odds are where most streaks end – the ${climb('higher-or-lower', '/en/cheatsheet/tft-shop-odds', 'TFT shop odds cheat sheet on TFTClimb')} has every level, and the ${play('shop-odds-quiz', 'Shop Odds Quiz')} drills them.</p>`],
+      ],
+      faq: [
+        ['What happens on a tie?', 'There are no ties: the two numbers are always different.'],
+        ['How many points can I get?', 'The maximum is 7,500 for 50 fast answers in a row.'],
+        FREE,
+      ],
+    },
     'tft-bingo': {
       title: 'TFT Bingo: Cards for Streams, Tournaments and Your Own Games',
       alt: 'TFT Bingo: a bingo card full of TFT moments to mark',

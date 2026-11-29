@@ -12,5 +12,8 @@ module.exports = [
   { game: 'trait-quiz', title: 'Know your breakpoints?', text: 'Score a perfect 10 out of 10 in the Trait Quiz.' },
   { game: 'find-the-imposter', title: 'Three belong. One doesn’t.', text: 'Catch all ten imposters in Find the Imposter – even the sneaky ones at the end.' },
   { game: 'splash-art-zoom', title: 'One crop. Ten champions.', text: 'Score 1,000 points in Splash Art Zoom – you’ll have to guess before the picture zooms out.' },
+  { game: 'name-them-all', mode: 'traits', title: 'Five traits. Every name.', text: 'Complete all five traits in Name Them All – no champion left in red.' },
+  { game: 'trait-puzzle', mode: 'ranked', title: 'No room to spare.', text: 'Solve all six Trait Puzzles in Ranked before the clock runs out.' },
+  { game: 'higher-or-lower', mode: 'streak', title: 'Higher? Lower? Twenty in a row.', text: 'Build a streak of 20 in Higher or Lower.' },
   { game: 'shop-odds-quiz', title: 'Think you know the odds?', text: 'Get all ten Shop Odds Quiz questions right, without peeking at the table.' },
 ];
