@@ -82,6 +82,7 @@ async function main() {
   // Eigenschaften: Name (so stehen sie beim Champion) + Symbol
   const traits = {};
   for (const t of d.traits || []) {
+    if (/^collab$/i.test(t.n)) continue;   // Collab: die Champions wechseln jede Partie – in keinem Spiel als fester Trait
     const id = slug(t.n), name = id + (t.icon && !d.cdn && !/^https?:/i.test(t.icon) ? ext(t.icon) : '.png');
     const ok = t.icon && await fetchAsset(d, t.icon, path.join(TRAIT_OUT, name));
     traits[t.n] = { id, name: t.n, icon: ok ? `assets/img/traits/${name}` : null, bp: t.bp || [], champs: [] };
