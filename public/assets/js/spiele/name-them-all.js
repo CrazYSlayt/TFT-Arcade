@@ -18,7 +18,7 @@
   const champs = data.champions.filter(c => c.traits.length).slice().sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'en'));
   const byId = Object.fromEntries(champs.map(c => [c.id, c]));
   const groups = data.traits.map(t => ({ ...t, members: t.champs.filter(id => byId[id]).map(id => byId[id]).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'en')) }))
-    .filter(t => t.members.length >= 4);
+    .filter(t => t.members.length >= 4 && !/collab/i.test(t.name));   // Collab: wechselnde Champions je Partie
 
   // ───────── Namen erkennen ─────────
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
